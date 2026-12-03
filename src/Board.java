@@ -2,13 +2,13 @@ public class Board {
 
     public static final int ROWS = 6;
     public static final int COLUMNS = 7;
-    private Token[][] grid;
+    private Cell[][] grid;
 
     public Board() {
-        this.grid = new Token[ROWS][COLUMNS];
+        this.grid = new Cell[ROWS][COLUMNS];
         for (int row = 0; row < grid.length; row++) {
             for (int column = 0; column < grid[row].length; column++) {
-                grid[row][column] = new Token();
+                grid[row][column] = new Cell();
             }
         }
     }
@@ -43,20 +43,50 @@ public class Board {
     }
 
     public boolean isWinner(Player player) {
+        boolean winner = false;
 
         // De abajo hacia arriba
-        for (int row = grid.length-1; row >= 0 ; row--) {
+        int row = grid.length-1;
+        int column = 0;
+        while (row >= 0 && !winner) {
             // De izquiera a derecha
-            for (int column = 0; column < grid[row].length ; column++) {
-
+            column = 0;
+            while (column < grid[row].length && !winner) {
+                if (player.equals(grid[row][column].getOwner())) {
+                    winner = hasFourInARow(row, column, 0, 1, player) ||
+                            hasFourInARow(row, column, -1, 0, player) ||
+                            hasFourInARow(row, column, -1, -1, player) ||
+                            hasFourInARow(row, column, -1, 1, player);
+                }
+                column++;
             }
+            row--;
+
+        }
+        return winner;
+
+    }
+
+
+    private boolean hasFourInARow(int startRow, int startCol, int dRow, int dCol, Player owner) {
+        // Calculamos dónde caería la 4ª ficha para comprobar límites de una sola vez
+        int endRow = startRow + 3 * dRow;
+        int endCol = startCol + 3 * dCol;
+
+        if (endRow < 0 || endRow >= grid.length || endCol < 0 || endCol >= grid[0].length) {
+            return false; // Se sale del tablero
         }
 
+        // Comprobamos las 3 fichas siguientes (i = 0 ya sabemos que es del owner)
+        for (int i = 1; i < 4; i++) {
+            Cell cell = grid[startRow + i * dRow][startCol + i * dCol];
+            if (cell == null || !owner.equals(cell.getOwner())) {
+                return false;
+            }
+        }
+        return true;
     }
 
-    public void recorrer(int filaOrigen,int columnaOrigen,int dF,int dC) {
-
-    }
 
     public boolean isFull() {
         int column = 0;

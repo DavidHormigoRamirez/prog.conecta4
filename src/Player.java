@@ -1,4 +1,6 @@
-public class Player {
+import java.util.InputMismatchException;
+
+public abstract class Player {
 
     private String name;
     private String token;
@@ -19,4 +21,6 @@ public class Player {
     public String getName() {
         return name;
     }
+
+    public abstract int selectColumn() throws InputMismatchException;
 }

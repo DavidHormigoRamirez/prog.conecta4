@@ -1,11 +1,11 @@
-public class Token {
+public class Cell {
 
     private Player owner;
 
-    public Token() {
+    public Cell() {
         this.owner = null;
     }
-    public Token(Player owner) {
+    public Cell(Player owner) {
         this.owner = owner;
     }
 
