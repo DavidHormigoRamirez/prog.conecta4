@@ -1,6 +1,9 @@
 import java.util.InputMismatchException;
 import java.util.Scanner;
-
+/**
+ * 
+ * HumanPlayer
+ */
 public class HumanPlayer extends Player {
     private Scanner scanner;
     public HumanPlayer(String name, String token, Scanner scanner) {

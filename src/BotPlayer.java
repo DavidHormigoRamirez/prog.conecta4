@@ -1,7 +1,10 @@
 import java.time.Duration;
 import java.util.InputMismatchException;
 import java.util.Random;
-
+/**
+ * 
+ * BotPlayer
+ */
 public class BotPlayer extends Player {
     private Random random;
     private int columns;

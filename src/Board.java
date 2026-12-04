@@ -1,3 +1,7 @@
+/**
+ * 
+ * Board
+ */
 public class Board {
 
     public static final int ROWS = 6;
